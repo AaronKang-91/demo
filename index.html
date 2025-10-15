@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오늘의 할일</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>📝 TO DO</h1>
+                <div class="date-selector">
+                    <button class="date-nav-btn" id="prevDay">◀</button>
+                    <div class="selected-date">
+                        <input type="date" id="datePicker" class="date-input">
+                        <span class="date-display" id="currentDate"></span>
+                    </div>
+                    <button class="date-nav-btn" id="nextDay">▶</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="todo-form">
+            <form id="todoForm">
+                <div class="input-group">
+                    <input type="text" id="todoInput" placeholder="새로운 할일을 입력하세요..." required>
+                    <button type="submit" class="add-btn">
+                        ✨
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="todo-stats">
+            <div class="stat">
+                <span class="stat-number" id="totalTodos">0</span>
+                <span class="stat-label">전체</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" id="completedTodos">0</span>
+                <span class="stat-label">완료</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" id="remainingTodos">0</span>
+                <span class="stat-label">남은 일</span>
+            </div>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">전체</button>
+            <button class="filter-btn" data-filter="active">진행중</button>
+            <button class="filter-btn" data-filter="completed">완료</button>
+        </div>
+
+        <div class="todo-list" id="todoList">
+            <!-- 할일 목록이 여기에 동적으로 추가됩니다 -->
+        </div>
+
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <!-- 동적으로 내용이 생성됩니다 -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
